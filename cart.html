@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | UiTMMarketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color: white;"><span>UiTM</span>Marketplace</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html" style="color: var(--accent-yellow);">Cart</a></li>
+            <li><a href="purchase_history.html">History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="login.html" class="btn-login-nav">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Shopping Cart</h1>
+
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Item 1 -->
+                    <tr>
+                        <td>
+                            <img src="images/calculusBook.jpg" alt="Book" class="item-img">
+                            Calculus Textbook (Used)
+                        </td>
+                        <td>RM 45.00</td>
+                        <td><input type="number" value="1" min="1" class="qty-input"></td>
+                        <td>RM 45.00</td>
+                        <td><button class="btn-remove">Remove</button></td>
+                    </tr>
+                    <!-- Item 2 -->
+                    <tr>
+                        <td>
+                            <img src="images/labcoatUitm.jpg"Lab Coat" class="item-img">
+                            UiTM Lab Coat (Size M)
+                        </td>
+                        <td>RM 30.00</td>
+                        <td><input type="number" value="1" min="1" class="qty-input"></td>
+                        <td>RM 30.00</td>
+                        <td><button class="btn-remove">Remove</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>RM 75.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping (Campus)</span>
+                <span>RM 5.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span>RM 80.00</span>
+            </div>
+            <div>
+              <button type="submit"  class="btn-submit">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 UniMarket Group Project.</p>
+    </footer>
+
+</body>
+</html>

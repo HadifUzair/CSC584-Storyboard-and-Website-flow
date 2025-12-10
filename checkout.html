@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | UiTMMarketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color: white;"><span>UiTM</span>Marketplace</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="purchase_history.html">History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="login.html" class="btn-login-nav">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-grid">
+            
+            <!-- Left Column: Forms -->
+            <div class="checkout-form">
+                <div class="section-box">
+                    <h3>Shipping Information</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Ali bin Abu" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" placeholder="2023xxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label>College/Faculty Address</label>
+                            <input type="text" placeholder="Kolej Mawar, UiTM Shah Alam..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="012-3456789" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section-box">
+                    <h3>Payment Method</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="radio" name="payment" checked> Online Transfer (FPX)
+                        </label>
+                        <br>
+                        <label>
+                            <input type="radio" name="payment"> Cash on Delivery (Meetup)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Summary -->
+            <div class="checkout-summary">
+                <div class="section-box">
+                    <h3>Your Order</h3>
+                    <div class="summary-row">
+                        <span>Calculus Textbook</span>
+                        <span>RM 45.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Lab Coat (M)</span>
+                        <span>RM 30.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>RM 5.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total Pay</span>
+                        <span>RM 80.00</span>
+                    </div>
+                    <button class="btn-submit" style="margin-top: 15px;">Place Order</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 UniMarket Group Project.</p>
+    </footer>
+
+</body>
+</html>

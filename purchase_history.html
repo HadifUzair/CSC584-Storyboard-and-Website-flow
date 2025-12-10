@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase History | UiTMMarketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color: white;"><span>UiTM</span>Marketplace</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="purchase_history.html" style="color: var(--accent-yellow);">History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="login.html" class="btn-login-nav">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Purchase History</h1>
+
+        <div class="section-box">
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Recent Order -->
+                        <tr>
+                            <td>#ORD-2024-001</td>
+                            <td>10 Oct 2024</td>
+                            <td>Graphic Design Tablet (Wacom)</td>
+                            <td>RM 250.00</td>
+                            <td><span class="badge badge-warning">Pending Meetup</span></td>
+                            <td><a href="#" style="color: var(--primary-purple); font-weight: bold;">View Details</a></td>
+                        </tr>
+                        <!-- Old Order -->
+                        <tr>
+                            <td>#ORD-2023-892</td>
+                            <td>15 Sep 2024</td>
+                            <td>Scientific Calculator</td>
+                            <td>RM 45.00</td>
+                            <td><span class="badge badge-success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary-purple); font-weight: bold;">View Details</a></td>
+                        </tr>
+                        <!-- Old Order -->
+                        <tr>
+                            <td>#ORD-2023-800</td>
+                            <td>01 Sep 2024</td>
+                            <td>Law Textbook Part 1</td>
+                            <td>RM 60.00</td>
+                            <td><span class="badge badge-success">Completed</span></td>
+                            <td><a href="#" style="color: var(--primary-purple); font-weight: bold;">View Details</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 UniMarket Group Project.</p>
+    </footer>
+
+</body>
+</html>

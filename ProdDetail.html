@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UiTM Marketplace — Product Detail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+      <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color: white;"><span>UiTM</span>Marketplace</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="purchase_history.html">History</a></li>
+            <li><a href="profile.html" style="color: var(--accent-yellow);">Profile</a></li>
+            <li><a href="login.html" class="btn-login-nav">Login</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <main class="container detail-container">
+    
+    <div style="margin-bottom: 20px; text-align: right;">
+        <label>Test Product ID: </label>
+        <select onchange="window.location.search = '?id=' + this.value">
+            <option value="1">1. Textbook</option>
+            <option value="2">2. Hoodie</option>
+            <option value="3">3. Earbuds</option>
+            <option value="4">4. Calculator</option>
+            <option value="5">5. Art Supplies</option>
+        </select>
+    </div>
+
+    <button class="back-link" onclick="location.href='index.html'">← Back to listing</button>
+
+    <div class="detail">
+      <div class="thumb"><img id="img" src="" alt="product image"></div>
+      <div class="info">
+        <h2 id="title" class="product-title">Product title</h2>
+        <div id="price" class="product-price">RM 0.00</div>
+        <div id="stars" class="stars">★★★★★</div>
+        <p id="desc" class="desc">Product description is shown here. It explains condition, what is included and any other info buyers should know.</p>
+
+        <div class="meta">
+          <div>Size : <span id="size">N/A</span></div>
+          <div>Product sold : <span id="sold">0</span></div>
+        </div>
+
+        <button class="btn-add" onclick="alert('Added to cart (demo)')">Add to cart</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const products = [
+      {id:1,title:'Used Textbook — Physics',price:25.00,img:'https://scholarlykitchen.sspnet.org/wp-content/uploads/2015/03/texts.jpg',desc:'Good condition. No annotations.',size:'N/A',stars:4.5,sold:12},
+      {id:2,title:'Campus Hoodie (M)',price:45.00,img:'https://www.cernucci.com/cdn/shop/files/VG-UNIHOODIE-NAVY_316.jpg?v=1697204843&width=800',desc:'Warm and comfy, lightly worn.',size:'M',stars:4.8,sold:32},
+      {id:3,title:'Bluetooth Earbuds',price:80.00,img:'https://sony.scene7.com/is/image/sonyglobalsolutions/01-53?$large360ViewerImage$',desc:'Working perfectly. Includes case.',size:'One size',stars:4.2,sold:5},
+      {id:4,title:'Calculator — Scientific',price:35.00,img:'https://utrading.com.my/wp-content/uploads/2023/06/CASIO-FX-570MS-SCIENTIFIC-CALCULATOR.jpg',desc:'Casio scientific calculator.',size:'N/A',stars:4.7,sold:20},
+      {id:5,title:'Art Supplies Bundle',price:30.00,img:'https://m.media-amazon.com/images/I/81qQrGur9QL._AC_SL1500_.jpg',desc:'Paper, pencils, markers included.',size:'Set',stars:4.1,sold:8},
+    ];
+
+    // Get id from query string logic
+    const params = new URLSearchParams(location.search);
+    const id = Number(params.get('id')) || 1;
+    const p = products.find(x => x.id === id) || products[0];
+
+    document.getElementById('img').src = p.img;
+    document.getElementById('title').textContent = p.title;
+    document.getElementById('price').textContent = 'RM ' + p.price.toFixed(2);
+    document.getElementById('desc').textContent = p.desc;
+    document.getElementById('size').textContent = p.size;
+    document.getElementById('sold').textContent = p.sold;
+    document.getElementById('stars').textContent = '★'.repeat(Math.round(p.stars)) + '☆'.repeat(5 - Math.round(p.stars));
+  </script>
+</body>
+</html>

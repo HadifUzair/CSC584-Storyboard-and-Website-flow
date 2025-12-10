@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UiTM Marketplace — Listing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+      <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color: white;"><span>UiTM</span>Marketplace</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="purchase_history.html">History</a></li>
+            <li><a href="profile.html" style="color: var(--accent-yellow);">Profile</a></li>
+            <li><a href="login.html" class="btn-login-nav">Login</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <section class="hero-small">
+    <h1>Buy, Sell & Trade on Campus</h1>
+    <p>The exclusive marketplace for students. Safe, fast, and local.</p>
+    <button class="btn-primary" onclick="document.getElementById('search').focus()">Browse Items</button>
+  </section>
+
+  <main class="app" id="app">
+    <div class="layout">
+      
+      <aside class="filters">
+        <h3>Filter</h3>
+        <div class="filter-item">Price</div>
+        <div class="filter-item">Stock: In stock</div>
+        <div class="filter-item">Sort: A - Z</div>
+        <div style="margin-top:10px;font-weight:700;color:#555">Categories</div>
+        <div class="filter-item">Books</div>
+        <div class="filter-item">Gadgets</div>
+        <div class="filter-item">Clothing</div>
+      </aside>
+
+      <section class="catalog">
+        <div class="searchbar">
+          <input id="search" placeholder="Search products..." />
+          <select id="sort">
+            <option value="relevance">Relevance</option>
+            <option value="price-asc">Price: Low ↑</option>
+            <option value="price-desc">Price: High ↓</option>
+            <option value="az">A - Z</option>
+          </select>
+        </div>
+
+        <div id="grid" class="grid">
+          </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const products = [
+      {id:1,title:'Used Textbook — Physics',price:25.00,img:'https://scholarlykitchen.sspnet.org/wp-content/uploads/2015/03/texts.jpg',desc:'Good condition. No annotations.',size:'N/A',stars:4.5,sold:12},
+      {id:2,title:'Campus Hoodie (M)',price:45.00,img:'https://www.cernucci.com/cdn/shop/files/VG-UNIHOODIE-NAVY_316.jpg?v=1697204843&width=800',desc:'Warm and comfy, lightly worn.',size:'M',stars:4.8,sold:32},
+      {id:3,title:'Bluetooth Earbuds',price:80.00,img:'https://sony.scene7.com/is/image/sonyglobalsolutions/01-53?$large360ViewerImage$',desc:'Working perfectly. Includes case.',size:'One size',stars:4.2,sold:5},
+      {id:4,title:'Calculator — Scientific',price:35.00,img:'https://utrading.com.my/wp-content/uploads/2023/06/CASIO-FX-570MS-SCIENTIFIC-CALCULATOR.jpg',desc:'Casio scientific calculator.',size:'N/A',stars:4.7,sold:20},
+      {id:5,title:'Art Supplies Bundle',price:30.00,img:'https://m.media-amazon.com/images/I/81qQrGur9QL._AC_SL1500_.jpg',desc:'Paper, pencils, markers included.',size:'Set',stars:4.1,sold:8},
+      {id:6,title:'Laptop Charger',price:60.00,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5nfFWHGaCeMSRJmYrwRZUQu2y9w0Y6p_m_w&s',desc:'Works fine. Original.',size:'N/A',stars:4.0,sold:6}
+    ];
+
+    const grid = document.getElementById('grid');
+    function formatPrice(p){ return 'RM ' + p.toFixed(2); }
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const a = document.createElement('a');
+        a.className = 'card';
+        
+  
+        a.href = `prodDetail.html?id=${p.id}`;
+        
+
+        a.innerHTML = `
+          <div class="thumb"><img src="${p.img}" alt="${p.title}"></div>
+          <div class="title">${p.title}</div>
+          <div class="price">${formatPrice(p.price)}</div>
+          <div class="meta"><div>${p.stars} ★</div><div>Sold: ${p.sold}</div></div>
+        `;
+        grid.appendChild(a);
+      });
+    }
+
+    // search & sort logic
+    document.getElementById('search').addEventListener('input', e=>{
+      const q = e.target.value.toLowerCase();
+      render(products.filter(p=>p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+    });
+    document.getElementById('sort').addEventListener('change', e=>{
+      const v = e.target.value; let copy = [...products];
+      if(v === 'price-asc') copy.sort((a,b)=>a.price-b.price);
+      else if(v === 'price-desc') copy.sort((a,b)=>b.price-a.price);
+      else if(v === 'az') copy.sort((a,b)=>a.title.localeCompare(b.title));
+      render(copy);
+    });
+
+    render(products);
+  </script>
+</body>
+</html>
